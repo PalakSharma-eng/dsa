@@ -1,19 +1,18 @@
-levelorder(Node *p){
-    if(p == NULL)
-        return;
+class Point {
+    int x, y;
+public:
+    Point() : x(0), y(0) {}
+    Point(int a, int b) : x(a), y(b) {}
+    Point (int a , int b) : x(a), y(b) {}
 
-    queue<Node*> q;
-    q.push(p);
-
-    while(!q.empty()) {
-        Node* current = q.front();
-        q.pop();
-
-        cout << current->data << " ";
-
-        if(current->left != NULL)
-            q.push(current->left);
-        if(current->right != NULL)
-            q.push(current->right);
+    void show() const{
+        cout << "(" << x << ", " << y << ")" << endl;
     }
+};
+
+int main(){
+    Point p1; // Default constructor
+    Point p2(5, 10);
+    p1.show();
+    p2.show();
 }
