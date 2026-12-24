@@ -1,20 +1,30 @@
+
 #include <iostream>
 using namespace std;
-class Account{
-    int balance = 100;
-protected:
-    int bonus = 10;
-public:
-    int getBalance() { return balance; }    
 
-};
-class Savings : public Account{
-public:
-    int totalBalance() { return getBalance() + bonus; }
-};
-int main(){
-    Savings s;
-    cout << s.totalBalance();
+struct Node {
+    int data;
+    Node *left, *right;
 
-    return 0;   
-}   
+    Node(int val) {
+        data = val;
+        left = right = NULL;
+    }
+};
+
+int countNodes(Node* root) {
+    if(root == NULL) return 0;
+
+    return 1 + countNodes(root->left)
+             + countNodes(root->right);
+}
+
+int main() {
+    Node* root = new Node(1);
+    root->left = new Node(2);
+    root->right = new Node(3);
+
+    cout << "Total Nodes: " << countNodes(root);
+
+    return 0;
+}
