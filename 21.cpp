@@ -10,7 +10,7 @@ int factorial(int n) {
 }
 
 int main() {
-    int n = 5;
+    int n = 4;
 
     cout << "Factorial: " << factorial(n);
 
