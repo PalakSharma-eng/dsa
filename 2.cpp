@@ -1,19 +1,25 @@
-#include<iostream>
+
+#include <iostream>
 using namespace std;
-class A{
-public:
-    int x = 2;
+
+struct Node {
+    int data;
+    Node *left, *right;
+
+    Node(int val) {
+        data = val;
+        left = right = NULL;
+    }
 };
-class B : public A{
-public:
-    int twiceX() { return 2 * x; }
-};
-class C : public B{
-public:
-    int total() { return twiceX() + x; }
-};
-int main(){
-    C c;
-    cout << c.total();
-    return 0;   
+
+int main() {
+    Node* root = new Node(10);
+    root->left = new Node(20);
+    root->right = new Node(30);
+
+    cout << "Root: " << root->data;
+    cout << "\nLeft: " << root->left->data;
+    cout << "\nRight: " << root->right->data;
+
+    return 0;
 }
