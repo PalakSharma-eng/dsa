@@ -1,19 +1,38 @@
+
 #include <iostream>
 using namespace std;
-class Battery{
-    int charge;
-public:
-    Battery(int c) : charge(c) {}
-    int level() { return charge; }
+
+struct Node {
+    int data;
+    Node *left, *right;
+
+    Node(int val) {
+        data = val;
+        left = right = NULL;
+    }
 };
-class Laptop{
-    Battery battery;
-public:
-    Laptop(int c) : battery(c) {}
-    int level() { return battery.level(); }
-};
-int main(){
-    Laptop l(85);
-    cout << l.level();
-    return 0;   
+
+Node* search(Node* root, int key) {
+    if(root == NULL || root->data == key)
+        return root;
+
+    if(key < root->data)
+        return search(root->left, key);
+
+    return search(root->right, key);
+}
+
+int main() {
+    Node* root = new Node(50);
+    root->left = new Node(30);
+    root->right = new Node(70);
+
+    int key = 30;
+
+    if(search(root, key))
+        cout << "Element Found";
+    else
+        cout << "Element Not Found";
+
+    return 0;
 }
